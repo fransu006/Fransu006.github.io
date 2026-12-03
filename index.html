@@ -218,6 +218,7 @@ margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));padding:calc(12px + env(safe-ar
 .price .off.hot{background:#e5484d;color:#fff}.pline{font-size:12px;font-weight:700;color:#ff9a9d}
 .minw{margin:0;font-size:12px;line-height:1.3;color:var(--gold);font-weight:700}
 #bar .info span.bw{color:var(--gold)}
+.min.xm{color:#ff9a9d;font-weight:700}
 /* celular: 2 perfumes por fila, tarjetas compactas */
 @media (max-width:600px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -379,7 +380,7 @@ const FREE=65000;
    El descuento de seleccionados es sobre el precio de lista pagando en efectivo / transferencia;
    con tarjeta, las cuotas se calculan sobre ese precio ya rebajado. */
 const LINK_PROMOS = "https://docs.google.com/spreadsheets/d/1DjyJkLeMX1MFed2XNuijfAL-Mi6L5tNLSlGdYS0PE3w/gviz/tq?tqx=out:csv&headers=1&sheet=Promos";
-let PROMO={on:false,titulo:"",texto:"",fin:null,x3:3,pct:0};
+let PROMO={on:false,titulo:"",texto:"",fin:null,x3:3,pct:0,k5:0,k10:0,dSel:0};
 const X3=()=>PROMO.on?PROMO.x3:3;
 // % de descuento de un sellado: en la columna "Promo", Sí usa el porcentaje general y un número (25, 30…) usa ese porcentaje
 const pctP=p=>!PROMO.on||!p.pr?0:p.pr===true?PROMO.pct:p.pr;
@@ -426,7 +427,8 @@ function secD(q,f){let h="";
  const L=["1 unidad","x2","x5","x10"];
  CATS.filter(c=>f=="all"||f==c.k).forEach(c=>{const items=srt(DEC.filter(p=>p.k==c.k&&norm(p.n+" "+dsc(p)).includes(q)),p=>p.p10[0]*100+p.p5[0]/1000);if(!items.length)return;
  const promo=s=>{const v=i=>{const a=items.map(p=>p["p"+s][i]);return a.every(x=>x==a[0])?fm(a[0])+" c/u":"según perfume"};return `<div class="promo"><b>${s} ml</b><span>x2 ${v(1)}</span><span>x5 ${v(2)}</span><span>x10 ${v(3)}</span></div>`};
- h+=`<section class="sec"><div class="shead"><h2>${c.n}</h2><span class="cnt">${items.length} decant${items.length>1?"s":""}</span><p>Promos combinables entre los decants de esta categoría (5 ml y 10 ml suman por separado)</p><p class="min">${c.k=="P"?"Sin compra mínima":"Compra mínima: 2 decants de 5 ml o 1 de 10 ml"}</p>${c.k=="P"?"":`<p class="min">¿Combinás categorías? Llevando 2: ${fm(MIX2)} menos c/u · Llevando 5 o más: ${fm(MIX5)} menos c/u</p>`}${promo("5")}${promo("10")}${(()=>{const e=items.filter(p=>p.s!="AGOTADO").slice(0,2);return e.length==2?`<span class="ex">Ejemplo: ${e[0].n} + ${e[1].n} de 5 ml = <b>${fm(e[0].p5[1]+e[1].p5[1])}</b> en total</span>`:""})()}</div><div class="grid">`;
+ h+=`<section class="sec"><div class="shead"><h2>${c.n}</h2><span class="cnt">${items.length} decant${items.length>1?"s":""}</span><p>Promos combinables entre los decants de esta categoría (5 ml y 10 ml suman por separado)</p><p class="min">${c.k=="P"?"Sin compra mínima":"Compra mínima: 2 decants de 5 ml o 1 de 10 ml"}</p>${c.k=="P"?"":`<p class="min">¿Combinás categorías? Llevando 2: ${fm(MIX2)} menos c/u · Llevando 5 o más: ${fm(MIX5)} menos c/u</p>`+
+  (PROMO.on&&(c.k=="A"||c.k=="B")&&(PROMO.k5||PROMO.k10)?`<p class="min xm">🎄 ${hx(PROMO.titulo)}: ${[PROMO.k5?`5 de 5 ml por ${fm(PROMO.k5)}`:"",PROMO.k10?`5 de 10 ml por ${fm(PROMO.k10)}`:""].filter(Boolean).join(" · ")} (combinables entre A y B)</p>`:"")}${promo("5")}${promo("10")}${(()=>{const e=items.filter(p=>p.s!="AGOTADO").slice(0,2);return e.length==2?`<span class="ex">Ejemplo: ${e[0].n} + ${e[1].n} de 5 ml = <b>${fm(e[0].p5[1]+e[1].p5[1])}</b> en total</span>`:""})()}</div><div class="grid">`;
  items.forEach(p=>{
   h+=`<div class="card">${media(p.n,1,p.s,p.s!="AGOTADO"&&isMV(p,1))}<div class="body"><span class="cat">Decant · ${c.n}</span><h3>${p.n}</h3>${dsc(p)?`<p class="desc">${dsc(p)}</p>`:""}
   <div class="p2"><div><span>5 ml</span><b>${fm(p.p5[0])}</b></div><div><span>10 ml</span><b>${fm(p.p10[0])}</b></div></div>
@@ -445,7 +447,8 @@ function render(){chips();const q=norm(document.getElementById("q").value.trim()
  document.getElementById("g").innerHTML=h||"<p class='empty'>No encontramos ese perfume.</p>";syncMin();renderPromo()}
 /* ---------- cartel de promo ---------- */
 function renderPromo(){const el=document.getElementById("promo"),a=[];
- if(PROMO.on){if(PROMO.x3<3)a.push(`Llevando ${PROMO.x3} sellados pagás precio x3`);const ps=PERF.map(pctP).filter(x=>x>0);if(ps.length){const mx=Math.max(...ps);a.push(`${Math.min(...ps)==mx?"":"Hasta "}${mx}% OFF en perfumes seleccionados`)}if(PROMO.texto)a.push(hx(PROMO.texto))}
+ if(PROMO.on){if(PROMO.x3<3)a.push(`Llevando ${PROMO.x3} sellados pagás precio x3`);const ps=PERF.map(pctP).filter(x=>x>0);if(ps.length){const mx=Math.max(...ps);a.push(`${Math.min(...ps)==mx?"":"Hasta "}${mx}% OFF en perfumes seleccionados`)}if(PROMO.k5)a.push(`5 decants de 5 ml por ${fm(PROMO.k5)}`);if(PROMO.k10)a.push(`5 decants de 10 ml por ${fm(PROMO.k10)}`);
+  if(PROMO.dSel)a.push(`Con tu sellado, un decant de 10 ml por ${fm(PROMO.dSel)}`);if(PROMO.texto)a.push(hx(PROMO.texto))}
  if(!a.length){el.hidden=true;return}
  const d=PROMO.fin?Math.ceil((PROMO.fin-Date.now())/864e5):0;
  const fin=PROMO.fin?(d<=1?"Termina hoy":d<=7?`Quedan ${d} días`:`Hasta el ${PROMO.fin.getDate()}/${PROMO.fin.getMonth()+1}`):"";
@@ -487,6 +490,24 @@ function calc(){
   const next=[2,5,10].find(x=>x>n);
   groups.push({title:`Decants ${c.n} · ${ml} ml`,n,tier:mix2?"combinado":TD[ti]+(mx?` − ${fm(MIX5)}`:""),lines,
    hint:mix2?`Llevás 2 decants de categorías distintas: ${fm(MIX2)} menos cada uno.`:(mx?`Llevás ${mixN[ml]} decants de ${ml} ml de categorías distintas: ${fm(MIX5)} menos por decant. `:mc?`Con ${5-mixN[ml]} decant${5-mixN[ml]>1?"s":""} más de ${ml} ml (de A, B o Inspiración) tenés ${fm(MIX5)} menos en cada uno. `:"")+(next?`Sumá ${next-n} decant${next-n>1?"s":""} más de ${c.n} de ${ml} ml y pagás a precio ${TD[tierD(next)]}.`:"")})}));
+ /* 🎄 promos de decants (pestaña Promos): kit de 5 de 5 ml, kit de 5 de 10 ml y decant de 10 ml con cada sellado.
+    Valen para Categoría A y B; si el precio normal ya es más bajo, queda el normal. */
+ if(PROMO.on){const ab=l=>{const f=find(l.key);return l.key[0]=="d"&&(f.p.k=="A"||f.p.k=="B")?f.ml:""};
+  const set=(l,u)=>{if(u<l.unit){l.base=l.base||l.unit;l.unit=u;l.promo=true}};
+  const all=()=>groups.flatMap(g=>g.lines.map(l=>[g,l])).filter(([g,l])=>ab(l));
+  [["5",PROMO.k5],["10",PROMO.k10]].forEach(([ml,tot])=>{if(!tot)return;const ls=all().filter(([g,l])=>ab(l)==ml);
+   if(ls.reduce((a,[g,l])=>a+l.q,0)>=5)ls.forEach(([g,l])=>set(l,Math.round(tot/5)))});
+  if(PROMO.dSel){let s=sk.reduce((a,k)=>a+cart[k],0);
+   all().filter(([g,l])=>ab(l)=="10"&&PROMO.dSel<l.unit).sort((a,b)=>b[1].unit-a[1].unit).forEach(([g,l])=>{if(s<=0)return;const u=Math.min(l.q,s);s-=u;
+    if(u<l.q){l.q-=u;g.lines.push({...l,q:u,base:l.base||l.unit,unit:PROMO.dSel,promo:true})}else set(l,PROMO.dSel)})}
+  const n5=all().filter(([g,l])=>ab(l)=="5").reduce((a,[g,l])=>a+l.q,0),n10=all().filter(([g,l])=>ab(l)=="10").reduce((a,[g,l])=>a+l.q,0);
+  groups.forEach(g=>{const ml=g.lines.length&&ab(g.lines[0]);
+   // con el kit aplicado, no sugerir un escalón normal que sale más caro que el kit
+   const kit=ml=="5"&&PROMO.k5&&n5>=5?PROMO.k5/5:ml=="10"&&PROMO.k10&&n10>=5?PROMO.k10/5:0;
+   if(kit){const a=find(g.lines[0].key).p["p"+ml],nx=[2,5,10].find(x=>x>g.n);if(nx&&a[tierD(nx)]>=kit)g.hint=g.hint.replace(/Sumá \d+ decants? más de [^.]+\./,"").trim()}
+   if(ml=="5"&&PROMO.k5)g.hint+=n5>=5?` 🎄 Kit ${PROMO.titulo}: ${fm(PROMO.k5/5)} cada decant de 5 ml.`:` 🎄 Con ${5-n5} decant${5-n5>1?"s":""} más de 5 ml (A o B) te llevás 5 por ${fm(PROMO.k5)}.`;
+   if(ml=="10"&&PROMO.k10)g.hint+=n10>=5?` 🎄 Kit ${PROMO.titulo}: ${fm(PROMO.k10/5)} cada decant de 10 ml.`:` 🎄 Con ${5-n10} decant${5-n10>1?"s":""} más de 10 ml (A o B) te llevás 5 por ${fm(PROMO.k10)}.`;
+   if(g.title=="Perfumes sellados"&&PROMO.dSel&&!n10)g.hint+=` 🎄 Sumá un decant de 10 ml de Categoría A o B por ${fm(PROMO.dSel)}.`})}
  groups.forEach(g=>g.lines.forEach(l=>{list+=l.list*l.q;pay+=l.unit*l.q;base+=(l.base||l.unit)*l.q}));
  const np=dk.filter(k=>find(k).p.k!="P"),n5=np.filter(k=>find(k).ml=="5").reduce((a,k)=>a+cart[k],0),n10=np.filter(k=>find(k).ml=="10").reduce((a,k)=>a+cart[k],0);
  const minOk=!np.length||n5>=2||n10>=1;
@@ -583,7 +604,7 @@ function upd(){const c=calc(),sv=c.list-c.pay,falta=FREE-c.pay;syncCtl();syncMin
   <button class="send" type="button" onclick="sendOrder()">Enviar pedido por WhatsApp</button>`;return}
  /* paso 1: el pedido */
  items.innerHTML=c.groups.map(g=>`<div class="grp"><div class="gh"><span>${g.title}</span><span>${g.n} u · precio ${g.tier}</span></div>
-  ${g.lines.map(l=>`<div class="it"><span class="n">${l.name}${l.enc?" <small>· por encargo</small>":""}${l.promo?" <small>· 🔥 promo</small>":""}</span><span class="pr">${fm(l.unit*l.q)}</span>
+  ${g.lines.map(l=>`<div class="it"><span class="n">${l.name}${l.enc?" <small>· por encargo</small>":""}${l.promo?` <small>· 🎁 ${hx(PROMO.titulo||"promo")}</small>`:""}</span><span class="pr">${fm(l.unit*l.q)}</span>
   <span class="sub">${fm(l.unit)} c/u · ${CUOTAS?`lista <s>${fm(tarj(l.list).t)}</s>`:l.unit<l.list?`<s>${fm(l.list)}</s>`:""}</span>
   <span class="qty"><button onclick="chg('${esc(l.key)}',-1)" aria-label="Quitar uno">−</button><b>${l.q}</b><button onclick="chg('${esc(l.key)}',1)" aria-label="Agregar uno">+</button></span></div>`).join("")}
   ${g.hint?`<div class="hint">💡 ${g.hint}</div>`:""}</div>`).join("");
@@ -641,7 +662,8 @@ async function load(){
   if("activa" in o){const ini=fecha(o.empieza||"",0),fin=fecha(o.termina||"",1),now=Date.now();
    const prev=/[?&]promo\b/.test(location.search); // vista previa: agregá ?promo al final de la dirección para verla antes de que empiece
    PROMO={on:si(o.activa)&&(prev||!ini||now>=ini)&&(!fin||now<=fin),titulo:o.titulo||"",texto:o.texto||"",fin,
-    x3:num(o.x3desde)==2?2:3,pct:Math.min(60,num(o.descuentoseleccionados))}}}catch(e){}
+    x3:num(o.x3desde)==2?2:3,pct:Math.min(60,num(o.descuentoseleccionados)),
+    k5:num(o.kit5decants5ml),k10:num(o.kit5decants10ml),dSel:num(o.decant10mlconsellado)}}}catch(e){}
  if(LINK_DECANTS.startsWith("http"))try{const rows=await get(LINK_DECANTS);const ck=c=>/prem/i.test(c)?"P":/insp/i.test(c)?"I":/b/i.test(c)?"B":"A";
   const D=rows.filter(o=>o.nombre&&num(o["10ml1u"])&&!/^no/i.test(o.mostrar||"")).map(o=>({n:o.nombre,k:ck(o.categoria||""),
    s:/^no/i.test(o.disponible||"")?"AGOTADO":si(o.nuevo)?"NUEVO":"",p5:[num(o["5ml1u"]),num(o["5mlx2"]),num(o["5mlx5"]),num(o["5mlx10"])],p10:[num(o["10ml1u"]),num(o["10mlx2"]),num(o["10mlx5"]),num(o["10mlx10"])],f:o.foto,d:o.descripcion||"",mv:"masvendido" in o?si(o.masvendido):undefined}));
