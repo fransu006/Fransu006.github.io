@@ -444,10 +444,9 @@ function secS(q,f){let h="";
  const card=p=>{const ag=p.s=="AGOTADO",pp=promoP(p),c1=x1(p);
   return `<div class="card ${ag?"off":""}">${media(p.n,0,ag?"":p.s,!ag&&isMV(p,0))}<div class="body"><span class="cat">Sellado · ${{M:"Masculino",F:"Femenino",U:"Unisex"}[GEN[p.n]||"U"]}${p.ml?` · <span class="ml">${p.ml}</span>`:""}</span><h3>${p.n}</h3>
   ${dsc(p)?`<p class="desc">${dsc(p)}</p>`:""}
-  ${CUOTAS?(()=>{const T=tarj(p.p[0]),L=tarj(c1),off=Math.round((1-c1/L.t)*100),offT=Math.round((1-c1/T.t)*100);return `<div class="price"><b>${fm(c1)}</b><span class="off">${off}% OFF</span></div>
-  <span class="cash">💵 en efectivo o transferencia</span>
-  <span class="cuo">💳 Precio de lista <b>${fm(L.t)}</b> con tarjeta en ${CUOTAS} cuotas sin interés de <b>${fm(L.q)}</b></span>
-  ${pp?`<span class="pline">🔥 ${hx(PROMO.titulo||"Promo")} · antes <s>${fm(T.t)}</s> de lista · ahorrás ${offT}%</span>`:""}`})():`<div class="price"><b>${fm(c1)}</b><span>1 unidad</span></div>`}
+  ${CUOTAS?(()=>{const T=tarj(p.p[0]),L=tarj(c1),off=Math.round((1-c1/L.t)*100),offT=Math.round((1-c1/T.t)*100);return `<div class="price"><b>${fm(c1)}</b><span class="off ${pp?"hot":""}">${pp?offT:off}% OFF</span></div>
+  ${pp?`<span class="cash pline">🔥 ${hx(PROMO.titulo||"Promo")} en efectivo o transferencia · antes <s>${fm(T.t)}</s></span>`:`<span class="cash">💵 en efectivo o transferencia</span>`}
+  <span class="cuo">💳 Precio de lista <b>${fm(L.t)}</b> con tarjeta en ${CUOTAS} cuotas sin interés de <b>${fm(L.q)}</b></span>`})():`<div class="price"><b>${fm(c1)}</b><span>1 unidad</span></div>`}
   <span class="from">Desde ${fm(p.p[3])} c/u llevando varios</span>
   <details class="tiers"><summary>Ver precios por cantidad</summary><table>
   <tr><td>1 unidad</td><td>${fm(c1)}</td></tr><tr><td>Llevando ${X3()} surtidos</td><td>${fm(Math.min(p.p[1],c1))} c/u</td></tr>
