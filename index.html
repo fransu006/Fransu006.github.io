@@ -43,7 +43,7 @@ nav button.on{background:var(--gold);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .img{height:200px;background:#0a0704;display:flex;align-items:center;justify-content:center;position:relative}
-.img.has{height:auto;background:#000;cursor:zoom-in}.pic{display:block;width:100%;height:auto}
+.img.has{height:auto;aspect-ratio:1/1;background:#0a0704;cursor:pointer}.pic{display:block;width:100%;height:100%;object-fit:contain}
 .ph{width:70px;height:120px;border:2px solid var(--gold);border-radius:10px 10px 16px 16px;position:relative;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--display);font-size:26px}
 .ph:before{content:"";position:absolute;top:-18px;width:26px;height:16px;border:2px solid var(--gold);border-radius:4px}
 .ph.d{width:34px;height:110px;border-radius:8px}.ph.d:before{width:18px;top:-14px;height:12px}
@@ -238,13 +238,39 @@ details.tiers summary{font-size:11px}details.tiers td,details.tiers th{font-size
 }
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.add{transition:background .2s}}
+/* logo */
+header .logo{display:block;width:96px;height:96px;margin:0 auto 10px}
+@media (max-width:600px){header .logo{width:76px;height:76px;margin-bottom:6px}}
+/* barra de filtros siempre con fondo */
+#stick{background:var(--bg)}
+/* botón Consultanos más discreto en el celu */
+@media (max-width:600px){#waf{width:46px;height:46px;right:12px;opacity:.92}#waf::before{font-size:21px}}
+/* clientes contentos más compacto */
+.opr>*{height:220px}
+@media (min-width:900px){.opr>*{height:240px}}
+/* ficha del perfume */
+#pd{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+#pd[hidden]{display:none}
+.pdbox{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overscroll-behavior:contain}
+.pdx{position:sticky;top:8px;float:right;margin:8px 8px -44px 0;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.7);color:var(--fg);font-size:18px;cursor:pointer}
+.pdi{display:block;width:100%;max-height:62vh;object-fit:contain;background:#0a0704;cursor:zoom-in}
+.pdh{font-size:12px;color:var(--muted);text-align:center;padding:6px 0 0}
+#pdc .body{padding:16px}
+#pdc .desc{-webkit-line-clamp:unset;display:block;overflow:visible}
+/* pie con datos del local */
+.loc{max-width:1200px;margin:0 auto 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.loc>div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.loc h3{margin:0 0 8px;font-family:var(--display);color:var(--gold);font-size:20px}
+.loc p{margin:0 0 10px;color:var(--fg);font-size:14px;line-height:1.5}.loc p span{color:var(--muted)}
+.loc a.btn{display:inline-block;background:var(--gold);color:var(--bg);font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:14px;margin:2px 6px 2px 0}
+.loc a.btn.o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 </style>
 </head>
 <body>
 <div id="promo" hidden></div>
 
 
-<header><small>✦ PERFUMES ÁRABES Y DE DISEÑADOR ORIGINALES ✦</small><h1>FRANSU</h1>
+<header><img class="logo" src="img/logo.png" alt="Logo de FRANSU Perfumes" width="96" height="96"><small>✦ PERFUMES ÁRABES Y DE DISEÑADOR ORIGINALES ✦</small><h1>FRANSU</h1>
 <ul class="trust" aria-label="Por qué comprar en FRANSU">
 <li>🚚 <b>Envío gratis</b> en Mendoza desde $65.000</li>
 <li>💳 <b>3 cuotas sin interés</b> con tarjeta</li>
@@ -283,6 +309,14 @@ details.tiers summary{font-size:11px}details.tiers td,details.tiers th{font-size
 <details><summary>¿Qué es un decant?</summary><p>Es una muestra del perfume original fraccionada en un frasco de 5 o 10 ml, ideal para probar fragancias antes de comprar el frasco completo.</p></details>
 <details><summary>¿Qué significa "por encargo"?</summary><p>Ese perfume no está en stock ahora, pero te lo conseguimos: llega en 3 a 5 días hábiles. Escribinos por WhatsApp y te confirmamos el precio.</p></details>
 </section>
+<section class="loc" id="local" aria-label="Dónde estamos">
+<div><h3>📍 Dónde estamos</h3><p>Pascual Toso 139, San José, Guaymallén, Mendoza<br><span>A 2 cuadras de la Terminal de Ómnibus · Showroom con reserva</span></p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fransu%20Pascual%20Toso%20139%20San%20Jos%C3%A9%20Mendoza" target="_blank" rel="noopener">Cómo llegar</a></div>
+<div><h3>🕘 Horarios</h3><p>Lunes a viernes: 9:30 a 20:30<br>Sábados: 12:00 a 20:30<br><span>Showroom con reserva: 15 a 19 hs · Domingos cerrado</span></p></div>
+<div><h3>⭐ ¿Ya compraste?</h3><p>Tu opinión nos ayuda muchísimo a que más gente nos encuentre.</p>
+<a class="btn" href="https://g.page/r/CcHDCGKJpanlEAE/review" target="_blank" rel="noopener">Dejar opinión en Google</a>
+<a class="btn o" href="https://instagram.com/fransu.perfumes" target="_blank" rel="noopener">Instagram</a></div>
+</section>
 <footer><p style="margin:0 0 6px"><a href="https://instagram.com/fransu.perfumes" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:none">📸 Seguinos en Instagram: @fransu.perfumes</a></p>Precios en efectivo / transferencia · Precio por unidad según la cantidad total · Sujetos a cambio sin previo aviso</footer>
 
 <a id="waf" target="_blank" rel="noopener" href="https://wa.me/5492616148850?text=Hola%20FRANSU!%20Tengo%20una%20consulta">💬 Consultanos</a>
@@ -294,6 +328,7 @@ details.tiers summary{font-size:11px}details.tiers td,details.tiers th{font-size
 <div class="sum" id="sum"></div>
 </div></div>
 
+<div id="pd" hidden role="dialog" aria-modal="true" aria-label="Detalle del perfume"><div class="pdbox"><button class="pdx" aria-label="Cerrar" onclick="pdClose()">✕</button><div id="pdc"></div></div></div>
 <div id="lb" hidden><div class="lbbar"><span>Pellizcá o tocá dos veces para hacer zoom</span><button id="zo" aria-label="Alejar">−</button><button id="zi" aria-label="Acercar">+</button><button id="lbx">Cerrar</button></div>
 <div id="lbs"><img id="lbi" alt="Foto ampliada"></div></div>
 
@@ -324,7 +359,7 @@ function save(){try{localStorage.setItem("fransu-cart",JSON.stringify(cart))}cat
 function show(t){tab=t;b1.classList.toggle("on",t=="s");b2.classList.toggle("on",t=="d");render();toCat()}
 const isMV=(p,d)=>p.mv===undefined?(d?MV_D:MV_S).has(p.n):p.mv;
 function media(n,d,s,mv){const src=pic(n);
- return `<div class="img ${src?"has":""}" ${src?`onclick="zoom('${n.replace(/'/g,"\\'")}')"`:""}>${src?`<img class="pic" src="${src}" alt="${n}" ${DIM[FOTO[n]]?`width="${DIM[FOTO[n]][0]}" height="${DIM[FOTO[n]][1]}"`:""} loading="lazy" decoding="async">`:`<div class="ph ${d?"d":""}">${d?"":"F"}</div>`}${s?`<span class="tag ${s}">${s}</span>`:""}${mv?`<span class="tag MV">★ MÁS VENDIDO</span>`:""}</div>`}
+ return `<div class="img ${src?"has":""}" ${src?`onclick="pd(this)" data-n="${n.replace(/"/g,'&quot;')}"`:""}>${src?`<img class="pic" src="${src}" alt="${n}" ${DIM[FOTO[n]]?`width="${DIM[FOTO[n]][0]}" height="${DIM[FOTO[n]][1]}"`:""} loading="lazy" decoding="async">`:`<div class="ph ${d?"d":""}">${d?"":"F"}</div>`}${s?`<span class="tag ${s}">${s}</span>`:""}${mv?`<span class="tag MV">★ MÁS VENDIDO</span>`:""}</div>`}
 const esc=s=>s.replace(/'/g,"\\'");
 
 const cntS=k=>k=="all"?PERF.length:k=="promo"?PERF.filter(promoP).length:PERF.filter(p=>(GEN[p.n]||"U")==k).length, cntD=k=>k=="all"?DEC.length:DEC.filter(p=>p.k==k).length;
@@ -625,6 +660,19 @@ function setScale(s,cx,cy){const r=lbs.getBoundingClientRect();cx=cx??r.width/2;
  lbs.scrollLeft=ox*lbi.offsetWidth-cx;lbs.scrollTop=oy*lbi.offsetHeight-cy}
 function zoomSrc(src,alt){lbi.onload=()=>{fit();sc=1;lbi.style.width=base+"px"};lbi.src=src;lbi.alt=alt||"";lb.hidden=false}
 function zoom(n){zoomSrc(big(n),n)}
+/* ---------- ficha del perfume ---------- */
+const pdEl=document.getElementById("pd"),pdc=document.getElementById("pdc");let pdN=null;
+function pdCard(){return [...document.querySelectorAll("#g .card")].find(c=>c.querySelector(".img")?.dataset.n===pdN)}
+function pdFill(c){const b=c.querySelector(".body").cloneNode(true);b.querySelectorAll("details").forEach(d=>d.open=true);
+ const i=document.createElement("img");i.className="pdi";i.alt=pdN;i.src=big(pdN);i.onclick=()=>zoomSrc(big(pdN),pdN);
+ const h=document.createElement("p");h.className="pdh";h.textContent="Tocá la foto para verla en grande";
+ pdc.replaceChildren(i,h,b)}
+function pd(el){pdN=el.dataset.n;const c=el.closest(".card");if(!c)return;pdFill(c);pdEl.hidden=false;document.body.style.overflow="hidden";pdEl.querySelector(".pdbox").scrollTop=0;track("ficha-"+pdN,pdN)}
+function pdClose(){pdEl.hidden=true;document.body.style.overflow=""}
+pdEl.addEventListener("click",e=>{if(e.target===pdEl)pdClose()});
+pdc.addEventListener("click",e=>{if(e.target.closest("a"))return;setTimeout(()=>{if(pdEl.hidden)return;const c=pdCard();if(c){const st=pdEl.querySelector(".pdbox").scrollTop;pdFill(c);pdEl.querySelector(".pdbox").scrollTop=st}},60)});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&lb.hidden)pdClose()});
+
 /* accesos rápidos: las fotos cargan mientras se baja y mueven la página, así que se reajusta el destino */
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();
  t.scrollIntoView({behavior:"smooth"});[700,1500,2500].forEach(ms=>setTimeout(()=>{const r=t.getBoundingClientRect();if(Math.abs(r.top)>40)t.scrollIntoView()},ms))}));
